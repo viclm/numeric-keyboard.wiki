@@ -1,4 +1,4 @@
-#v数字键盘
+# 数字键盘
 
 [![Build Status](https://travis-ci.org/viclm/numeric-keyboard.svg?branch=master)](https://travis-ci.org/viclm/numeric-keyboard)
 
