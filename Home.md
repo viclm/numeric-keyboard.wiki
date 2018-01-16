@@ -2,9 +2,9 @@
 
 [![Build Status](https://travis-ci.org/viclm/numeric-keyboard.svg?branch=master)](https://travis-ci.org/viclm/numeric-keyboard)
 
-一个虚拟的可以调起虚拟自定义数字键盘的文本框，支持大部分的 HTML5 标准属性和光标操作。同时，虚拟键盘本身可以单独和其他自定义输入界面一起使用，比如互联网金融场景常见的数字验证码输入方格。
+用于手机浏览器的虚拟的可自定义数字键盘，它包含一个可以调起虚拟自定义数字键盘的文本框，支持大部分的 HTML5 标准属性和光标操作。同时，虚拟键盘本身可以单独和其他自定义输入界面一起使用，比如互联网金融场景常见的数字验证码输入方格。
 
-数字键盘拥有多个版本：纯 **JavaScript** 类，**React** 组件和 **Vue **组件。
+数字键盘拥有多个版本：纯 **JavaScript** 类，**React** 组件和 **Vue** 组件。
 
 :movie_camera: [观看演示视频](https://fast.wistia.net/embed/iframe/f40gilnlxp) :sunny:
 
@@ -88,7 +88,7 @@ class App extends React.Component {
 
 ```javascript
 // 只支持两种输入类型：number 和 tel
-// 它调起的键盘组件的 layout 属性默认和它一致，想起可参考后面详细的键盘配置
+// 它调起的键盘组件的 layout 属性默认和它一致，详情可参考后面详细的键盘配置
 type: {
   type:String,
   default: 'number'
