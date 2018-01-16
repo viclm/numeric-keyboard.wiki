@@ -2,9 +2,9 @@
 
 [![Build Status](https://travis-ci.org/viclm/numeric-keyboard.svg?branch=master)](https://travis-ci.org/viclm/numeric-keyboard)
 
-用于手机浏览器的虚拟数字键盘，同时包含了一个虚拟的文本框。为了让这个虚拟的文本框能够有原生的体验，他支持大部分的 HTML5 标准属性，并包含一个虚拟的闪烁光标。此外，虚拟键盘本身也可以单独和其他输入界面一起使用。
+一个虚拟的可以调起虚拟自定义数字键盘的文本框，支持大部分的 HTML5 标准属性和光标操作。同时，虚拟键盘本身可以单独和其他自定义输入界面一起使用，比如互联网金融场景常见的数字验证码输入方格。
 
-数字键盘拥有多个版本：纯 JavaScript 类，React 组件和 Vue 组件。
+数字键盘拥有多个版本：纯 **JavaScript** 类，**React** 组件和 **Vue **组件。
 
 :movie_camera: [观看演示视频](https://fast.wistia.net/embed/iframe/f40gilnlxp) :sunny:
 
@@ -19,15 +19,15 @@
 
 ## 安装
 
-通过 yarn 安装
+通过 **Yarn** 安装
 ```shell
 yarn add numeric-keyboard
 ```
-配置 Webpack 使用恰当的版本
+配置 **Webpack** 使用恰当的版本
 ```javascript
 resolve: {
   alias: {
-    // 以 Vue 为例
+    // 以 **Vue** 为例
     'numeric-keyboard$': 'numeric-keyboard/dist/numeric_keyboard.vue.js'
   }
 },
@@ -84,11 +84,11 @@ class App extends React.Component {
 
 ### 选项/属性
 
-文本框支持大部分标准属性，详情可参看 HTML 标准文档。
+虚拟文本框用以替换原生的输入框，所以它支持大部分标准属性，详情可参看 HTML 标准文档。
 
 ```javascript
-// There are only two types: number and tel
-// The layout propery for keyboard is inherit from it
+// 只支持两种输入类型：number 和 tel
+// 它调起的键盘组件的 layout 属性默认和它一致，想起可参考后面详细的键盘配置
 type: {
   type:String,
   default: 'number'
@@ -117,11 +117,11 @@ readonly: {
 value: {
   type: [String, Number]
 },
-// Parse a regexp string or function to limit the input.
+// 使用一个正则表达式或者函数限制输入内容
 format: {
   type: [String, Function]
 },
-// Config the custom keyboard component which will be called when focus. The config detail is described bellow.
+// 配置它调起的键盘组件，详细配置参考后面内容
 keyboard: {
   type: Object
 }
@@ -130,12 +130,12 @@ keyboard: {
 ### 回调函数/事件
 
 #### `input`
-当输入发生改变时会触发 `input` 事件，和原生输入框元素触发的事件不同，它的第一个参数并不是事件对象，而是输入框内文本的值。当使用原生 JavaScript 版本时，使用 `onInput()` 回调函数代替 `input` 事件。
+当输入发生改变时会触发 `input` 事件，和原生输入框元素触发的事件不同，响应函数的第一个参数并不是事件对象，而是输入框内文本的值。当使用原生 **JavaScript** 版本时，使用 `onInput()` 回调函数代替 `input` 事件。
 
 
 ## 键盘
 
-键盘是一个独立的可插拔组件，通常它需要和一个输入的图形界面一起使用。
+虚拟数字键盘本身是一个独立的可插拔组件，可自定义布局和样式，通常它需要和一个输入界面一起使用。
 
 ### 使用
 
@@ -191,17 +191,17 @@ class App extends React.Component {
 ### 选项/属性
 
 ```javascript
-// change the layout of keyboard
+// 修改键盘的布局
  layout: {
    type: [String, Array],
    default: 'number'
  },
- // change the style of keyboard
+ // 修改键盘主题
  theme: {
    type: [String, Object],
    default: 'default'
  },
- // change the label of submit button
+ // 自定义确认按钮文本，主要用于自定义使用场景和语言
  entertext: {
    type: String,
    default: 'enter'
@@ -219,7 +219,7 @@ class App extends React.Component {
 
 ##### 自定义布局
 ```javascript
-// the build-in number layout
+// 内置 number 布局代码示例
 import { keys } from 'numeric-keyboard'
 [
   [
@@ -278,16 +278,15 @@ import { keys } from 'numeric-keyboard'
 ```
 
 #### `theme`
-修改键盘主题样式，可全局修改或者只针对某个按键。目前只支持文字大小、文字颜色和背景颜色的修改，其他复杂的样式可直接覆盖 CSS 样式表。
+修改键盘主题样式，可全局修改或者只针对某个按键。目前只支持文字颜色和背景颜色的修改，其他复杂的样式可直接覆盖 CSS 样式表。
 ```javascript
-// the default style declaration
+
+// 默认样式定义
 import { keys } from 'numeric-keyboard'
 {
   global: {
-    fontSize: '0.46rem',
     color: '#000000',
-    backgroundColor: ['#ffffff', '#929ca8'], // specify a pair of colors for active pseudo class
-    borderColor: '#cfd4da',
+    backgroundColor: ['#ffffff', '#929ca8'], // 数组内第二个样式用于配置 active 伪类
   },
   key: {
     [keys.ENTER]: {
@@ -301,7 +300,7 @@ import { keys } from 'numeric-keyboard'
 ### 回调函数/事件
 
 #### `press`
-点击键盘按键时会触发 `press` 事件，它的第一个参数是刚刚点击过的按键。当使用原生 JavaScript 版本时，使用 `onPress()` 回调函数代替 `press` 事件。
+点击键盘按键时会触发 `press` 事件，响应函数的参数是刚刚点击过的按键。当使用原生 **JavaScript** 版本时，使用 `onPress()` 回调函数代替 `press` 事件。
 
 
 ## 贡献
